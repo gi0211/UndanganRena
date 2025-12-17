@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Natal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#050f0b;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* Tombol Musik */
+.music-btn{
+  position:fixed;
+  top:18px;
+  right:18px;
+  z-index:999;
+  background:linear-gradient(45deg,gold,#fff3a0);
+  color:#000;
+  padding:10px 16px;
+  border-radius:40px;
+  font-weight:bold;
+  cursor:pointer;
+  display:none;
+}
+
+/* Opening */
+.opening{
+  height:100vh;
+  background:
+    radial-gradient(circle at top,rgba(255,255,255,.25),transparent 60%),
+    linear-gradient(120deg,#0b3d2e,#02140e);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.opening h1{
+  font-size:44px;
+  letter-spacing:5px;
+  animation:glow 2.5s infinite alternate;
+}
+
+.opening p{
+  margin:18px 0 30px;
+  opacity:.9;
+}
+
+.open-btn{
+  padding:16px 42px;
+  border-radius:45px;
+  background:linear-gradient(45deg,gold,#fff3a0);
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 12px gold}
+  to{text-shadow:0 0 35px gold}
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* Salju */
+.snow{
+  position:fixed;
+  top:-10px;
+  color:#fff;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+/* Section */
+.section{
+  min-height:100vh;
+  padding:70px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* Card */
+.card{
+  max-width:540px;
+  width:100%;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(8px);
+  border-radius:26px;
+  padding:36px 26px;
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+.card h2{text-align:center}
+.ayat{
+  font-style:italic;
+  text-align:center;
+  font-size:14px;
+  margin:22px 0;
+}
+.detail p{margin:12px 0}
+.footer{text-align:center;margin-top:30px;font-size:14px}
+
+/* Countdown */
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin:20px 0;
+}
+.box{
+  background:rgba(0,0,0,.35);
+  padding:12px 16px;
+  border-radius:14px;
+  min-width:65px;
+  text-align:center;
+}
+.box b{font-size:18px}
+
+/* Map */
+.map-btn{
+  display:block;
+  margin:25px auto 0;
+  width:max-content;
+  padding:12px 26px;
+  border-radius:30px;
+  background:gold;
+  color:#000;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* ===== HALAMAN 3 ===== */
+.page-3{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,rgba(255,215,0,.2),transparent 60%),
+    linear-gradient(180deg,#5c0a0a,#1b0202);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.page-3 .content{
+  max-width:650px;
+  padding:40px 24px;
+}
+
+/* Animasi teks soft */
+.soft-text{
+  opacity:0;
+  transform:translateY(25px);
+  animation:softFadeUp 1.4s ease forwards;
+}
+.delay-1{animation-delay:.3s}
+.delay-2{animation-delay:.6s}
+.delay-3{animation-delay:.9s}
+.delay-4{animation-delay:1.2s}
+
+@keyframes softFadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.gold-glow{
+  text-shadow:0 0 8px rgba(255,215,0,.4),
+              0 0 18px rgba(255,215,0,.3);
+}
+
+.divider{
+  width:90px;
+  height:3px;
+  background:#ffd700;
+  margin:25px auto;
+  border-radius:5px;
+}
+
+/* Lilin */
+.lilin-container{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  margin-top:45px;
+}
+.lilin{
+  width:14px;
+  height:55px;
+  background:#fff;
+  border-radius:6px;
+  position:relative;
+}
+.lilin::before{
+  content:"";
+  position:absolute;
+  top:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:16px;
+  height:22px;
+  background:radial-gradient(circle,#ffd700 40%,transparent 70%);
+  border-radius:50%;
+  animation:api 1.4s infinite alternate;
+}
+@keyframes api{
+  from{opacity:.6;transform:translateX(-50%) scale(.9)}
+  to{opacity:1;transform:translateX(-50%) scale(1.15)}
+}
+
+/* 🎅 Santa (khusus halaman 3) */
+.santa{
+  position:fixed;
+  top:90px;
+  left:-120px;
+  font-size:60px;
+  z-index:998;
+  animation:santaFly 18s linear infinite;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,.6));
+  pointer-events:none;
+  display:none;
+}
+@keyframes santaFly{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(120vw)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="auto">
+  <source src="oholynigt.mp3" type="audio/mpeg">
+</audio>
+<div class="music-btn" onclick="toggleMusic()">🎵 Musik</div>
+
+<div class="santa">🎅</div>
+
+<section class="opening">
+  <h1>UNDANGAN NATAL</h1>
+  <p>Perayaan Natal 2025</p>
+  <div class="open-btn" onclick="openInvite()">🎄 Buka Undangan</div>
+</section>
+
+<section class="section" id="isi">
+  <div class="card">
+    <h2>✝️ Perayaan Natal</h2>
+
+    <div class="ayat">
+      “Tanda Kasih Allah.”<br>(1 Yohanes 4:9–10)
+    </div>
+
+    <div class="countdown">
+      <div class="box"><b id="d">0</b><br>Hari</div>
+      <div class="box"><b id="h">0</b><br>Jam</div>
+      <div class="box"><b id="m">0</b><br>Menit</div>
+      <div class="box"><b id="s">0</b><br>Detik</div>
+    </div>
+
+    <div class="detail">
+      <p>📅 <b>Minggu, 23 Desember 2025</b></p>
+      <p>⏰ <b>19.00 WIB – selesai</b></p>
+      <p>📍 <b>Gereja HKBP Jatibaru</b></p>
+      <p>🎤 <b>Sth. J. Simarmata</b></p>
+    </div>
+
+    <a class="map-btn" target="_blank"
+       href="https://maps.google.com/?q=Gereja+HKBP+Jatibaru">
+       📍 Lihat Lokasi
+    </a>
+
+    <div class="footer">
+      Tuhan Yesus Memberkati 🙏<br><b>Natal 2025</b>
+    </div>
+  </div>
+</section>
+
+<section class="page-3">
+  <div class="content">
+    <h2 class="soft-text gold-glow delay-1">Subtema</h2>
+
+    <div class="ayat soft-text delay-2">
+      “Melalui Natal, Remaja/Naposo HKBP Jatibaru hendaknya
+      Allah menjadi teladan bagi kita.”  
+      <span>(1 Yohanes 4:9–10)</span>
+    </div>
+
+    <div class="divider soft-text delay-3"></div>
+
+    <p class="soft-text delay-4">
+      Dalam hal inilah kasih Allah dinyatakan di tengah-tengah kita,
+      bahwa Allah telah mengutus Anak-Nya yang tunggal ke dalam dunia,
+      supaya kita hidup oleh-Nya.
+    </p>
+
+    <div class="lilin-container soft-text delay-4">
+      <div class="lilin"></div>
+      <div class="lilin"></div>
+      <div class="lilin"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Salju
+for(let i=0;i<50;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.innerHTML="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(Math.random()*14+10)+"px";
+  s.style.animationDuration=(Math.random()*4+3)+"s";
+  document.body.appendChild(s);
+}
+
+// Musik
+function openInvite(){
+  const music=document.getElementById("music");
+  music.play();
+  document.querySelector(".music-btn").style.display="block";
+  document.getElementById("isi").scrollIntoView({behavior:"smooth"});
+}
+function toggleMusic(){
+  const m=document.getElementById("music");
+  m.paused?m.play():m.pause();
+}
+
+// Santa hanya halaman 3
+const santa=document.querySelector(".santa");
+const page3=document.querySelector(".page-3");
+window.addEventListener("scroll",()=>{
+  const r=page3.getBoundingClientRect();
+  const mid=window.innerHeight/2;
+  santa.style.display = (r.top<mid && r.bottom>mid) ? "block" : "none";
+});
+
+// Countdown
+const target=new Date("Dec 23, 2025 19:00:00").getTime();
+setInterval(()=>{
+  const now=new Date().getTime();
+  const diff=target-now;
+  if(diff<=0)return;
+  d.innerText=Math.floor(diff/(1000*60*60*24));
+  h.innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  m.innerText=Math.floor((diff%(1000*60*60))/(1000*60));
+  s.innerText=Math.floor((diff%(1000*60))/1000);
+},1000);
+</script>
+
+</body>
+</html>
